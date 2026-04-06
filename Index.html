@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyWay Travels</title>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center/cover;
+      min-height: 100vh;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+    }
+
+    nav {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.85);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav h2 {
+      color: #00d9ff;
+      font-size: 28px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00d9ff;
+    }
+
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    header p {
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      background-color: #00aaff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #0077aa;
+    }
+
+    section {
+      padding: 80px 40px;
+    }
+
+    .services {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.9);
+      width: 280px;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      color: #0077aa;
+      margin-bottom: 10px;
+    }
+
+    .login-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      width: 350px;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background-color: #00aaff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .login-box button:hover {
+      background-color: #0077aa;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: rgba(0, 0, 0, 0.85);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+
+      nav ul {
+        margin-top: 10px;
+      }
+
+      header h1 {
+        font-size: 40px;
+      }
+
+      header p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+
+    <nav>
+      <h2>SkyWay Travels</h2>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#login">Login</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header id="home">
+      <h1>Explore The World</h1>
+      <p>Travel with comfort, safety and unforgettable memories</p>
+      <button class="btn" onclick="document.getElementById('services').scrollIntoView();">
+        Explore Services
+      </button>
+    </header>
+
+    <section id="services">
+      <h2 style="text-align:center; color:white; margin-bottom:40px; font-size:40px;">Our Services</h2>
+
+      <div class="services">
+        <div class="card">
+          <h3>Flight Booking</h3>
+          <p>Book domestic and international flights at the best prices.</p>
+        </div>
+
+        <div class="card">
+          <h3>Hotel Reservation</h3>
+          <p>Get luxury and budget hotels with amazing discounts.</p>
+        </div>
+
+        <div class="card">
+          <h3>Holiday Packages</h3>
+          <p>Choose exciting travel packages for beaches, mountains and cities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="login" class="login-section">
+      <div class="login-box">
+        <h2>Login Form</h2>
+        <input type="text" id="username" placeholder="Enter Username" />
+        <input type="password" id="password" placeholder="Enter Password" />
+        <button id="loginBtn">Login</button>
+        <div id="message"></div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <p>© 2026 SkyWay Travels | Contact: +91 9876543210 | Email: info@skywaytravels.com</p>
+    </footer>
+
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      $('#loginBtn').click(function () {
+        let username = $('#username').val();
+        let password = $('#password').val();
+
+        if (username === '' || password === '') {
+          $('#message').css('color', 'red');
+          $('#message').text('Please fill all fields');
+        } else {
+          $('#message').css('color', 'green');
+          $('#message').text('Login Successful! Welcome ' + username);
+        }
+      });
+
+      $('.card').hover(
+        function () {
+          $(this).css('background-color', '#dff6ff');
+        },
+        function () {
+          $(this).css('background-color', 'rgba(255,255,255,0.9)');
+        }
+      );
+    });
+  </script>
+</body>
+</html>
